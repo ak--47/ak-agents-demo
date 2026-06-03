@@ -1,18 +1,18 @@
 # ak-agent · demo
 
-A local-only React SPA that drives any of the three sibling services
-(**ak-claude-code** / **ak-google-agent** / **ak-local-agent**) over their
-shared WebSocket API. Roughly "the agent in a browser tab" — chat UI, streaming
-text, collapsible tool calls/results, cost + token stats per turn, GitHub repo
-cloning, custom system prompts and harness config.
+A local-only React SPA that drives any of the four sibling services
+(**ak-claude-code** / **ak-google-agent** / **ak-local-agent** /
+**ak-vertex-agent**) over their shared WebSocket API. Roughly "the agent in a
+browser tab" — chat UI, streaming text, collapsible tool calls/results, cost +
+token stats per turn, GitHub repo cloning, custom system prompts and harness config.
 
 It lives at the **workspace top level** (not inside any one service's repo) and
 talks only to the **public API** — so the same build works against any of the
-three by flipping a dropdown.
+four by flipping a dropdown.
 
 **Features wired:**
-- **Backend switcher** — pick claude / google / local (or a custom URL) at
-  runtime; the model list repopulates from that service's `supported_models`.
+- **Backend switcher** — pick claude / google / local / vertex (or a custom URL)
+  at runtime; the model list repopulates from that service's `supported_models`.
 - **Mode toggle** — `code` (full coding harness: tools, skills, agents, repo
   clone) vs `chat` (plain chatbot: no tools/skills/agents/repo, same streaming
   + persistence). Chat mode disables the coding-only fields and is echoed back
@@ -52,7 +52,7 @@ services. To point at a local dev server instead, choose **localhost:8080**
 ## How it works
 
 1. The config form `POST`s to `<backend>/sessions` with the `X-Auth-Header`
-   secret (CORS is permissive on all three services).
+   secret (CORS is permissive on all four services).
 2. The returned JWT becomes the `auth.token` for a Socket.IO connection to the
    handshake's `ws_url`.
 3. After `session_init` → `session_ready`, the chat UI activates.

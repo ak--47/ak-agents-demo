@@ -1,12 +1,12 @@
 /**
  * Runtime API config for the demo — which backend to talk to + the shared
  * X-Auth-Header secret. Both are chosen in the UI and persisted to
- * localStorage, so the SAME static build switches between the three sibling
- * services (ak-claude-code / ak-google-agent / ak-local-agent) without a
- * rebuild and WITHOUT baking the secret into the bundle.
+ * localStorage, so the SAME static build switches between the four sibling
+ * services (ak-claude-code / ak-google-agent / ak-local-agent / ak-vertex-agent)
+ * without a rebuild and WITHOUT baking the secret into the bundle.
  *
- * The three services expose a byte-identical API; only the base URL and the
- * model vocabulary differ. The X-Auth-Header value is shared across all three.
+ * The four services expose a byte-identical API; only the base URL and the
+ * model vocabulary differ. The X-Auth-Header value is shared across all four.
  */
 
 // Known prod services. `id` is the dropdown value; `url` is the base. `custom`
@@ -15,6 +15,7 @@ export const BACKENDS = [
 	{ id: 'claude', label: 'ak-claude-code (Claude)', url: 'https://ak-claude-code-lmozz6xkha-uc.a.run.app' },
 	{ id: 'google', label: 'ak-google-agent (Gemini)', url: 'https://ak-google-agent-lmozz6xkha-uc.a.run.app' },
 	{ id: 'local', label: 'ak-local-agent (Qwen / self-hosted)', url: 'https://ak-local-agent-lmozz6xkha-uc.a.run.app' },
+	{ id: 'vertex', label: 'ak-vertex-agent (Qwen / Vertex MaaS)', url: 'https://ak-vertex-agent-lmozz6xkha-uc.a.run.app' },
 	{ id: 'localhost', label: 'localhost:8080 (dev)', url: 'http://localhost:8080' },
 	{ id: 'custom', label: 'Custom URL…', url: '' }
 ];
