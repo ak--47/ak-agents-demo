@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Message from './Message.jsx';
 import FilesPanel from './FilesPanel.jsx';
+import { getApiConfig } from './lib/config.js';
 
 export default function SessionView({ session, onEnd }) {
 	const [messages, setMessages] = useState([]);
@@ -12,6 +13,9 @@ export default function SessionView({ session, onEnd }) {
 	const [filesRefreshKey, setFilesRefreshKey] = useState(0);
 	const [awaitingFirstToken, setAwaitingFirstToken] = useState(false);
 	const scrollRef = useRef(null);
+	// Only ak-local-agent (self-hosted, scale-to-zero) pays a real cold start.
+	// claude / google / vertex are managed + warm, so suppress the hint for them.
+	const coldStartBackend = getApiConfig().backendId === 'local';
 
 	useEffect(() => {
 		const offs = [];
@@ -127,10 +131,10 @@ export default function SessionView({ session, onEnd }) {
 					)}
 					{messages.map((m, i) => <Message key={i} msg={m} />)}
 					{busy && <div className="thinking-indicator"><span /><span /><span /></div>}
-					{busy && awaitingFirstToken && (
+					{busy && awaitingFirstToken && coldStartBackend && (
 						<div className="hint cold-start-hint">
-							Waiting for the model… a self-hosted backend (ak-local-agent) that scaled to
-							zero loads a 35B model from storage on the first message — this can take
+							Waiting for the model… ak-local-agent is self-hosted and scales to zero, so
+							it loads a 35B model from storage on the first message — this can take
 							several minutes (up to ~10 min). Subsequent turns are fast.
 						</div>
 					)}
