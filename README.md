@@ -64,7 +64,7 @@ The backend + secret live in [src/lib/config.js](src/lib/config.js) (runtime,
 localStorage-backed). The thin API wrapper is
 [src/lib/client.js](src/lib/client.js). The full event protocol is in
 [../ak-claude-code/docs/client-guide.md](../ak-claude-code/docs/client-guide.md)
-and [../implementing-ak-agent.md](../implementing-ak-agent.md).
+and [../ak-ai-services/implementing-ak-agent.md](../ak-ai-services/implementing-ak-agent.md).
 
 ## Configuration
 
